@@ -431,10 +431,6 @@
         }, i * 22);
       }
     }
-
-    // auto confetti on load
-    setTimeout(launchConfetti, 800);
-  </script>
 // ── gifts ─────────────────────────────────────────
     const overlay = document.createElement('div');
     overlay.className = 'gift-overlay';
@@ -459,6 +455,9 @@
     function closeBox() {
       document.querySelectorAll('.gift-message').forEach(m => m.classList.remove('open'));
       overlay.classList.remove('open');
+    }
+    // auto confetti on load
+   
     }
 </body>
 </html>
