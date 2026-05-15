@@ -24,7 +24,7 @@
       overflow-x: hidden;
     }
 
-    /* ── background dots ── */
+    /* background dots */
     body::before {
       content: '';
       position: fixed;
@@ -38,7 +38,7 @@
       z-index: 0;
     }
 
-    /* ── balloons ── */
+    /* balloons */
     .balloons {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -55,13 +55,13 @@
     .balloon svg { display: block; }
 
     @keyframes rise {
-      0%   { transform: translateY(0)   rotate(0deg);   opacity: 0; }
+      0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
       5%   { opacity: .85; }
       90%  { opacity: .7; }
       100% { transform: translateY(-110vh) rotate(15deg); opacity: 0; }
     }
 
-    /* ── confetti ── */
+    /* confetti */
     .confetti-piece {
       position: fixed;
       top: -12px;
@@ -75,7 +75,7 @@
       to { transform: translateY(105vh) rotate(720deg); opacity: 0; }
     }
 
-    /* ── main wrapper ── */
+    /* main wrapper */
     main {
       position: relative;
       z-index: 1;
@@ -89,7 +89,7 @@
       text-align: center;
     }
 
-    /* ── hero text ── */
+    /* hero text */
     .eyebrow {
       font-family: 'Lato', sans-serif;
       font-weight: 300;
@@ -128,7 +128,7 @@
       to   { opacity: 1; transform: translateY(0);    }
     }
 
-    /* ── cake ── */
+    /* cake */
     .cake-wrap {
       opacity: 0;
       animation: fadeUp .8s .7s ease forwards;
@@ -147,7 +147,7 @@
     }
     .flame.out { display: none; }
 
-    /* ── message card ── */
+    /* message card */
     .card {
       background: #fff;
       border: 1.5px solid rgba(232,88,122,.2);
@@ -165,7 +165,7 @@
       color: #5a3a6e;
     }
 
-    /* ── buttons ── */
+    /* buttons */
     .actions {
       display: flex;
       gap: 1rem;
@@ -199,7 +199,7 @@
       border: 1.5px solid var(--purple);
     }
 
-    /* ── emojis row ── */
+    /* emojis row */
     .emojis {
       font-size: 1.6rem;
       letter-spacing: 10px;
@@ -207,7 +207,7 @@
       animation: fadeUp .8s 1.3s ease forwards;
     }
 
-    /* ── footer ── */
+    /* footer */
     footer {
       position: relative;
       z-index: 1;
@@ -217,6 +217,52 @@
       color: #b09ac0;
       letter-spacing: 1px;
     }
+
+    /* Gift Box Styles (Moved inside style tag) */
+    .gift-box {
+      background: #fff;
+      border: 1.5px solid rgba(232,88,122,.25);
+      border-radius: 16px;
+      padding: 1.2rem 1rem;
+      width: 130px;
+      cursor: pointer;
+      transition: transform .25s, box-shadow .25s;
+      position: relative;
+      text-align: center;
+    }
+    .gift-box:hover { transform: translateY(-6px); box-shadow: 0 10px 28px rgba(155,95,207,.2); }
+    .gift-lid { font-size: 1.8rem; }
+    .gift-body { font-size: 2.4rem; margin: .3rem 0; }
+    .gift-label { font-size: .75rem; letter-spacing: 2px; color: #b09ac0; text-transform: uppercase; }
+    
+    .gift-message {
+      display: none;
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      background: #fff;
+      border: 1.5px solid rgba(155,95,207,.3);
+      border-radius: 20px;
+      padding: 2rem;
+      max-width: 340px;
+      width: 90%;
+      box-shadow: 0 16px 48px rgba(0,0,0,.15);
+      font-size: .95rem;
+      line-height: 1.8;
+      color: #5a3a6e;
+      z-index: 1001;
+      text-align: left;
+    }
+    .gift-message.open { display: block; animation: fadeUp .4s ease; }
+    
+    .gift-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.35);
+      z-index: 1000;
+    }
+    .gift-overlay.open { display: block; }
   </style>
 </head>
 <body>
@@ -234,36 +280,28 @@
     <!-- cake -->
     <div class="cake-wrap" id="cakeWrap" title="Click to blow out the candles!">
       <svg id="cake" width="200" height="170" viewBox="0 0 200 170" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- candles -->
         <rect x="74" y="44" width="9" height="20" rx="3" fill="#fde68a"/>
         <rect x="95" y="40" width="9" height="24" rx="3" fill="#c7d2fe"/>
         <rect x="116" y="44" width="9" height="20" rx="3" fill="#fca5a5"/>
-        <!-- flames -->
         <g id="flames">
           <ellipse class="flame" cx="78.5" cy="41" rx="5" ry="7" fill="#fb923c"/>
           <ellipse class="flame" cx="99.5" cy="37" rx="5" ry="7" fill="#fb923c"/>
           <ellipse class="flame" cx="120.5" cy="41" rx="5" ry="7" fill="#fb923c"/>
         </g>
-        <!-- tier 3 (top) -->
         <rect x="65" y="62" width="70" height="26" rx="6" fill="#f9a8d4"/>
         <rect x="65" y="82" width="70" height="8" rx="0" fill="#fbcfe8"/>
-        <!-- tier 2 (mid) -->
         <rect x="45" y="88" width="110" height="30" rx="6" fill="#c4b5fd"/>
         <rect x="45" y="110" width="110" height="10" rx="0" fill="#ddd6fe"/>
-        <!-- tier 1 (base) -->
         <rect x="25" y="118" width="150" height="38" rx="8" fill="#e8587a"/>
-        <!-- frosting blobs -->
         <ellipse cx="55"  cy="118" rx="9" ry="6" fill="#fff" opacity=".7"/>
         <ellipse cx="80"  cy="118" rx="9" ry="6" fill="#fff" opacity=".6"/>
         <ellipse cx="105" cy="118" rx="9" ry="6" fill="#fff" opacity=".7"/>
         <ellipse cx="130" cy="118" rx="9" ry="6" fill="#fff" opacity=".6"/>
         <ellipse cx="155" cy="118" rx="9" ry="6" fill="#fff" opacity=".7"/>
-        <!-- dots on base -->
         <circle cx="60"  cy="137" r="4" fill="#fff" opacity=".5"/>
         <circle cx="85"  cy="132" r="3" fill="#fff" opacity=".4"/>
         <circle cx="110" cy="138" r="4" fill="#fff" opacity=".5"/>
         <circle cx="140" cy="133" r="3" fill="#fff" opacity=".4"/>
-        <!-- plate -->
         <ellipse cx="100" cy="156" rx="85" ry="9" fill="#f0b429" opacity=".35"/>
       </svg>
     </div>
@@ -282,95 +320,50 @@
 
     <div class="emojis">🎈 🎁 🥳 🎂 🎉</div>
 
-<div id="giftSection" style="display:none; opacity:0; transition: opacity 0.6s ease; max-width:480px; width:100%;">
-  <p style="font-family:'Playfair Display',serif; font-style:italic; font-size:1.1rem; color:#9b5fcf; margin-bottom:1.5rem;">
-    Pick a gift, my cutu baby... 🎀
-  </p>
-  <div style="display:flex; gap:1.2rem; justify-content:center; flex-wrap:wrap;">
+    <div id="giftSection" style="display:none; opacity:0; transition: opacity 0.6s ease; max-width:480px; width:100%;">
+      <p style="font-family:'Playfair Display',serif; font-style:italic; font-size:1.1rem; color:#9b5fcf; margin-bottom:1.5rem;">
+        Pick a gift, my cutu baby... 🎀
+      </p>
+      <div style="display:flex; gap:1.2rem; justify-content:center; flex-wrap:wrap;">
 
-    <div class="gift-box" onclick="openBox(this, 1)">
-      <div class="gift-lid">🎀</div>
-      <div class="gift-body">🎁</div>
-      <div class="gift-label">Box 1</div>
-      <div class="gift-message">
-        <!-- ✏️ YOUR LETTER GOES HERE — write anything! -->
-        Dear Srujan,<br><br>
-        My cute big baby I love You. Thank you for always being there. You are my happy place. 🌟
+        <div class="gift-box" onclick="openBox(this, 1)">
+          <div class="gift-lid">🎀</div>
+          <div class="gift-body">🎁</div>
+          <div class="gift-label">Box 1</div>
+          <div class="gift-message">
+            Dear Srujan,<br><br>
+            My cute big baby I love You. Thank you for always being there. You are my happy place. 🌟
+          </div>
+        </div>
+
+        <div class="gift-box" onclick="openBox(this, 2)">
+          <div class="gift-lid">🎀</div>
+          <div class="gift-body">🎁</div>
+          <div class="gift-label">Box 2</div>
+          <div class="gift-message">
+            🎵 <strong>A song that reminds me of you:</strong><br><br>
+            <em>"Count on Me"</em> – Bruno Mars<br><br>
+            Because no matter what, you can always count on me. 🤝
+          </div>
+        </div>
+
+        <div class="gift-box" onclick="openBox(this, 3)">
+          <div class="gift-lid">🎀</div>
+          <div class="gift-body">🎁</div>
+          <div class="gift-label">Box 3</div>
+          <div class="gift-message">
+            🔮 <strong>Your Birthday Prediction:</strong><br><br>
+            This year you will travel somewhere new, laugh until your stomach hurts, and achieve something you've been working toward for a long time. The stars say so! ✨
+          </div>
+        </div>
       </div>
     </div>
-
-    <div class="gift-box" onclick="openBox(this, 2)">
-      <div class="gift-lid">🎀</div>
-      <div class="gift-body">🎁</div>
-      <div class="gift-label">Box 2</div>
-      <div class="gift-message">
-        <!-- 🎵 -->
-        🎵 <strong>A song that reminds me of you:</strong><br><br>
-        <em>"Count on Me"</em> – Bruno Mars<br><br>
-        Because no matter what, you can always count on me. 🤝
-      </div>
-    </div>
-
-    <div class="gift-box" onclick="openBox(this, 3)">
-      <div class="gift-lid">🎀</div>
-      <div class="gift-body">🎁</div>
-      <div class="gift-label">Box 3</div>
-      <div class="gift-message">
-        <!-- 🌠 A BIRTHDAY WISH / PREDICTION -->
-        🔮 <strong>Your Birthday Prediction:</strong><br><br>
-        This year you will travel somewhere new, laugh until your stomach hurts, and achieve something you've been working toward for a long time. The stars say so! ✨
-      </div>
-    </div>
-
-  </div>
-</div>
   </main>
 
-  <footer>made with love &hearts;</footer> .gift-box {
-      background: #fff;
-      border: 1.5px solid rgba(232,88,122,.25);
-      border-radius: 16px;
-      padding: 1.2rem 1rem;
-      width: 130px;
-      cursor: pointer;
-      transition: transform .25s, box-shadow .25s;
-      position: relative;
-      text-align: center;
-    }
-    .gift-box:hover { transform: translateY(-6px); box-shadow: 0 10px 28px rgba(155,95,207,.2); }
-    .gift-lid { font-size: 1.8rem; }
-    .gift-body { font-size: 2.4rem; margin: .3rem 0; }
-    .gift-label { font-size: .75rem; letter-spacing: 2px; color: #b09ac0; text-transform: uppercase; }
-    .gift-message {
-      display: none;
-      position: fixed;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      background: #fff;
-      border: 1.5px solid rgba(155,95,207,.3);
-      border-radius: 20px;
-      padding: 2rem;
-      max-width: 340px;
-      width: 90%;
-      box-shadow: 0 16px 48px rgba(0,0,0,.15);
-      font-size: .95rem;
-      line-height: 1.8;
-      color: #5a3a6e;
-      z-index: 1000;
-      text-align: left;
-    }
-    .gift-message.open { display: block; animation: fadeUp .4s ease; }
-    .gift-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,.35);
-      z-index: 999;
-    }
-    .gift-overlay.open { display: block; }
+  <footer>made with love &hearts;</footer>
 
   <script>
-    // ── balloons ──────────────────────────────────────
+    // ── balloons ──
     const colors = ['#e8587a','#9b5fcf','#f0b429','#6ee7b7','#93c5fd','#fca5a5'];
     const balloonCnt = 8;
 
@@ -395,7 +388,7 @@
 
     for (let i = 0; i < balloonCnt; i++) makeBalloon(i);
 
-    // ── cake click ────────────────────────────────────
+    // ── cake click ──
     let blown = false;
     document.getElementById('cakeWrap').addEventListener('click', () => {
       if (blown) return;
@@ -406,12 +399,7 @@
       setTimeout(launchConfetti, 400);
     });
 
-    function relight() {
-      blown = false;
-      document.querySelectorAll('.flame').forEach(f => f.classList.remove('out'));
-    }
-
-    // ── confetti ──────────────────────────────────────
+    // ── confetti ──
     function launchConfetti() {
       const shapes = ['2px', '50%'];
       for (let i = 0; i < 70; i++) {
@@ -431,7 +419,8 @@
         }, i * 22);
       }
     }
-// ── gifts ─────────────────────────────────────────
+
+    // ── gifts ──
     const overlay = document.createElement('div');
     overlay.className = 'gift-overlay';
     overlay.onclick = closeBox;
@@ -456,8 +445,6 @@
       document.querySelectorAll('.gift-message').forEach(m => m.classList.remove('open'));
       overlay.classList.remove('open');
     }
-    // auto confetti on load
-   
-    }
+  </script>
 </body>
 </html>
